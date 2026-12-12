@@ -1,0 +1,22 @@
+[package]
+name = "k8s-practice"
+version = "0.1.0"
+edition = "2021"
+description = "Local Kubernetes hands-on practice runner (CKAD style)"
+publish = false
+
+[[bin]]
+name = "practice"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+clap = { version = "4", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+wait-timeout = "0.2"
+
+[dev-dependencies]
+tempfile = "3"

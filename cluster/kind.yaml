@@ -1,0 +1,13 @@
+# kind cluster for k8s-practice.
+# The default CNI (kindnet) is disabled so that Calico can be installed and
+# NetworkPolicy is actually enforced. podSubnet matches Calico's default pool.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  disableDefaultCNI: true
+  podSubnet: 192.168.0.0/16
+  # The API server only listens on localhost (kind default); nothing is exposed.
+  apiServerAddress: 127.0.0.1
+nodes:
+  - role: control-plane
+  - role: worker
